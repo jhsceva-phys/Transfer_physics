@@ -1,0 +1,29 @@
+{
+  "description": "benben — Claude agent workflow ecosystem sandbox",
+  "skipWebFetchPreflight": true,
+  "permissions": {
+    "allow": [
+      "Bash(git:status)",
+      "Bash(git:diff)",
+      "Bash(git:log)",
+      "Bash(find *benben*)",
+      "Bash(mkdir *benben*)",
+      "Bash(ls *benben*)",
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(pip:*)",
+      "Bash(*benben*)",
+      "Read(*benben*)",
+      "Write(*benben*)",
+      "Edit(*benben*)",
+      "Glob(*benben*)",
+      "Grep(*benben*)",
+      "Agent(*)"
+    ],
+    "deny": [
+      "Read(*waterbaby_cc*)",
+      "Write(*waterbaby_cc*)",
+      "Edit(*waterbaby_cc*)"
+    ]
+  }
+}

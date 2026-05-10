@@ -1,0 +1,61 @@
+{
+  "description": "Skill registry — tracks all skills created by skill-factory",
+  "skills": [
+    {
+      "name": "skill-bootstrap",
+      "path": ".claude/skills/skill-bootstrap.md",
+      "version": "1.0.0",
+      "status": "active",
+      "created_at": "2026-05-09",
+      "description": "引导用户创建第一个 Claude Code skill"
+    },
+    {
+      "name": "agent-bootstrap",
+      "path": ".claude/skills/agent-bootstrap.md",
+      "version": "1.0.0",
+      "status": "active",
+      "created_at": "2026-05-09",
+      "description": "引导用户创建第一个 Claude Code agent"
+    },
+    {
+      "name": "workflow-gen",
+      "path": ".claude/skills/workflow-gen.md",
+      "version": "1.0.0",
+      "status": "active",
+      "created_at": "2026-05-09",
+      "description": "根据自然语言需求自动生成工作流 DAG 定义"
+    },
+    {
+      "name": "ai-cycle-case-study-2",
+      "path": ".claude/skills/ai-cycle-case-study-2.md",
+      "version": "1.0.0",
+      "status": "active",
+      "created_at": "2026-05-09",
+      "description": "AI 周期错位选股法案例扩展——MSFT应用层重定位、GOOGL退出、ORCL强匹配的三标的横向对比分析"
+    },
+    {
+      "name": "ai-cycle-stage-and-alpha",
+      "path": ".claude/skills/ai-cycle-stage-and-alpha.md",
+      "version": "1.0.0",
+      "status": "active",
+      "created_at": "2026-05-10",
+      "description": "AI 周期标的当前周期阶段与alpha性质双维评估——输出量化操作节点与组合层策略"
+    },
+    {
+      "name": "ai-cycle-portfolio-allocation",
+      "path": ".claude/skills/ai-cycle-portfolio-allocation.md",
+      "version": "1.0.0",
+      "status": "active",
+      "created_at": "2026-05-10",
+      "description": "AI 周期组合配置框架——根据 cycle 阶段输出权益/现金/防御比例、细分行业权重、ETF选择、再平衡规则与压力测试"
+    },
+    {
+      "name": "ai-cycle-energy-infra",
+      "path": ".claude/skills/ai-cycle-energy-infra.md",
+      "version": "1.0.0",
+      "status": "active",
+      "created_at": "2026-05-10",
+      "description": "专门处理能源基建标的在 AI 周期中的定位、定价与建仓策略——双镜头框架、久期错位 thesis、两步建仓策略"
+    }
+  ]
+}

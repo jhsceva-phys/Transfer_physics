@@ -1,0 +1,74 @@
+{
+  "description": "Pipeline registry — tracks all workflow pipelines defined by workflow-orchestrator",
+  "pipelines": [
+    {
+      "id": "create-skill-via-factory",
+      "name": "通过工厂创建 skill",
+      "description": "用户请求创建 skill → skill-bootstrap 引导 → skill-factory 校验写入注册",
+      "created_at": "2026-05-09",
+      "status": "active",
+      "steps": [
+        {
+          "id": "step-1",
+          "agent_or_skill": "skill-bootstrap",
+          "depends_on": [],
+          "input": "用户需求描述",
+          "expected_output": "skill 设计草案（name + description + 三段）"
+        },
+        {
+          "id": "step-2",
+          "agent_or_skill": "skill-factory",
+          "depends_on": ["step-1"],
+          "input": "skill 设计草案",
+          "expected_output": "校验通过 + 文件写入 + registry 更新"
+        }
+      ]
+    },
+    {
+      "id": "create-agent-via-factory",
+      "name": "通过工厂创建 agent",
+      "description": "用户请求创建 agent → agent-bootstrap 引导 → agent-factory 校验写入注册回写",
+      "created_at": "2026-05-09",
+      "status": "active",
+      "steps": [
+        {
+          "id": "step-1",
+          "agent_or_skill": "agent-bootstrap",
+          "depends_on": [],
+          "input": "用户需求描述",
+          "expected_output": "agent 设计草案（五段）"
+        },
+        {
+          "id": "step-2",
+          "agent_or_skill": "agent-factory",
+          "depends_on": ["step-1"],
+          "input": "agent 设计草案",
+          "expected_output": "校验通过 + 文件写入 + registry 更新 + CLAUDE.md 回写"
+        }
+      ]
+    },
+    {
+      "id": "create-workflow-via-orchestrator",
+      "name": "通过编排器创建工作流",
+      "description": "用户描述多步骤任务 → workflow-gen 生成 DAG → workflow-orchestrator 写入执行",
+      "created_at": "2026-05-09",
+      "status": "active",
+      "steps": [
+        {
+          "id": "step-1",
+          "agent_or_skill": "workflow-gen",
+          "depends_on": [],
+          "input": "用户的多步骤任务描述",
+          "expected_output": "DAG 步骤列表（含依赖关系）"
+        },
+        {
+          "id": "step-2",
+          "agent_or_skill": "workflow-orchestrator",
+          "depends_on": ["step-1"],
+          "input": "DAG 步骤列表",
+          "expected_output": "流水线注册 + 按序执行 + 结果聚合"
+        }
+      ]
+    }
+  ]
+}

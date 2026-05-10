@@ -1,0 +1,41 @@
+{
+  "description": "Agent registry — tracks all agents created by agent-factory",
+  "agents": [
+    {
+      "name": "meta-agent",
+      "path": ".claude/agents/meta-agent.md",
+      "version": "1.0.0",
+      "status": "active",
+      "created_at": "2026-05-09",
+      "role": "生态总调度：意图解析 + 任务路由 + 结果聚合",
+      "dependencies": []
+    },
+    {
+      "name": "skill-factory",
+      "path": ".claude/agents/skill-factory.md",
+      "version": "1.0.0",
+      "status": "active",
+      "created_at": "2026-05-09",
+      "role": "Skill 工厂：设计→生成→校验→注册 五步流水线",
+      "dependencies": []
+    },
+    {
+      "name": "agent-factory",
+      "path": ".claude/agents/agent-factory.md",
+      "version": "1.0.0",
+      "status": "active",
+      "created_at": "2026-05-09",
+      "role": "Agent 工厂：设计→生成→校验→注册→回写 六步流水线",
+      "dependencies": []
+    },
+    {
+      "name": "workflow-orchestrator",
+      "path": ".claude/agents/workflow-orchestrator.md",
+      "version": "1.0.0",
+      "status": "active",
+      "created_at": "2026-05-09",
+      "role": "工作流编排：任务分解→DAG 编排→执行→聚合",
+      "dependencies": []
+    }
+  ]
+}
