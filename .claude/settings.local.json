@@ -55,7 +55,11 @@
       "Bash(cp \"/Users/xiaomei/Downloads/tool/benben/energy-infra skill/reference/gas valuation.md\" /Users/xiaomei/Downloads/tool/benben/.claude/skills/references/gas-valuation-deep-dive.md)",
       "Bash(cp \"/Users/xiaomei/Downloads/tool/benben/energy-infra skill/reference/power market.md\" /Users/xiaomei/Downloads/tool/benben/.claude/skills/references/power-market-primer.md)",
       "Bash(cp \"/Users/xiaomei/Downloads/tool/benben/energy-infra skill/reference/epc-backlog analysis.md\" /Users/xiaomei/Downloads/tool/benben/.claude/skills/references/epc-backlog-analysis.md)",
-      "Bash(cp \"/Users/xiaomei/Downloads/tool/benben/energy-infra skill/reference/mismatch.md\" /Users/xiaomei/Downloads/tool/benben/.claude/skills/references/duration-mismatch-thesis.md)"
+      "Bash(cp \"/Users/xiaomei/Downloads/tool/benben/energy-infra skill/reference/mismatch.md\" /Users/xiaomei/Downloads/tool/benben/.claude/skills/references/duration-mismatch-thesis.md)",
+      "Bash(git add *)",
+      "Bash(git checkout *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git push *)"
     ]
   }
 }

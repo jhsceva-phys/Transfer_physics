@@ -50,6 +50,69 @@
 状态：待验证
 ```
 
+### HYP-004 · NVDA-2026-05-10
+
+```
+依赖参数: cycle_negative_dim_count
+预测：若 2026 H2 任一 hyperscaler (MSFT/AMZN/GOOGL/META) 公开下修 capex guidance >10%，
+      则 NVDA cycle 判定从"过渡早期"降级为"过渡中后期-兑现期"
+验证窗口：2026-07-01 ~ 2026-12-31
+状态：待验证
+```
+
+### HYP-005 · NVDA-2026-05-10
+
+```
+依赖参数: consensus_threshold, normalized_pe_limit
+预测：若 NVDA Q1 FY2027 财报（2026-05-20）Non-GAAP 毛利率未恢复至 70%+
+      （含 H20 计提前水平），则 NVDA alpha 判定从 late momentum 降级为 priced-in beta
+验证窗口：2026-05-20 ~ 2026-06-15
+状态：待验证
+```
+
+### HYP-006 · NVDA-2026-05-10
+
+```
+依赖参数: drawdown_ath_pct, momentum_return_5x
+预测：若 90 天内 NVDA 从当前价 $215 回撤 >15%（跌破 $183 trailing stop），
+      且同期 AI 板块（SOXX / AI 50 指数）集体回撤 >10%，则情景3"兑现期"
+      概率从 25% 上调至 >40%，应启动全局减仓而非仅 NVDA 减仓
+验证窗口：2026-05-10 ~ 2026-08-08
+状态：待验证
+```
+
+### HYP-007 · VRT-2026-05-11
+
+```
+依赖参数: cycle_negative_dim_count, momentum_return_10x
+预测：若 2026 H2 任一 hyperscaler (MSFT/AMZN/GOOGL/META) capex guidance 下调 >10%，
+      则 VRT cycle 判定从"过渡早期"降为"过渡中后期-兑现期"，建议仓位降至 0%
+验证窗口：2026-07-01 ~ 2026-12-31
+状态：待验证
+```
+
+### HYP-008 · VRT-2026-05-11
+
+```
+依赖参数: consensus_threshold, normalized_pe_limit
+预测：若 VRT Q2 2026 财报（预计 7 月）有机增速从 23% 降至 <15%，
+      则 VRT alpha 判定从 priced-in beta 进一步恶化（无法维持当前 premium valuation），
+      应启动清仓
+验证窗口：2026-07-01 ~ 2026-08-15
+状态：待验证
+```
+
+### HYP-009 · VRT-2026-05-11
+
+```
+依赖参数: drawdown_ath_pct, momentum_return_5x, momentum_return_10x
+预测：若 90 天内 VRT 从当前价 $340 回撤 >20%（跌破 $272 trailing stop），
+      且无 VRT 个股特定利好（如大额新合同公告），则确认 priced-in beta 判定正确，
+      VRT 在 AI 周期中无超额收益。同时触发重新评估 L5 层所有标的的仓位
+验证窗口：2026-05-11 ~ 2026-08-09
+状态：待验证
+```
+
 ---
 
 ## 反馈回路规则
