@@ -113,6 +113,68 @@
 状态：待验证
 ```
 
+### HYP-010 · MU-2026-05-11
+
+```
+依赖参数: cycle_negative_dim_count
+预测：若 2026 H2 任一 hyperscaler (MSFT/AMZN/GOOGL/META) capex guidance 下调 >10%，
+      则 MU cycle 判定从"过渡早期"降为"过渡中后期"，建议仓位降至 0-1%
+验证窗口：2026-07-01 ~ 2026-12-31
+状态：待验证
+```
+
+### HYP-011 · MU-2026-05-11
+
+```
+依赖参数: normalized_pe_limit, catalyst_count
+预测：若 MU Q3 FY2026 财报（预计 6 月）实际毛利率低于 81% guidance >3pp（即 <78%），
+      则确认 late momentum 判定，Q3 财报后应立即启动清仓
+验证窗口：2026-06-01 ~ 2026-07-15
+状态：待验证
+```
+
+### HYP-012 · MU-2026-05-11
+
+```
+依赖参数: drawdown_ath_pct, momentum_return_10x
+预测：若 90 天内 MU 从 ATH $759.50 回撤 >20%（跌破 $608），
+      且无 MU 个股特定利好（如大额 HBM4 设计 win 公告），则确认周期均值回归进行中，
+      应清仓 MU 并启动 L2/L1 所有高 β 标的仓位审查
+验证窗口：2026-05-11 ~ 2026-08-09
+状态：待验证
+```
+
+### HYP-013 · STX-2026-05-12
+
+```
+依赖参数: normalized_pe_limit, catalyst_count
+预测：若 HDD 行业平均售价连续两季零增长或转负（从 +46% 涨幅回落至 ≤0%），
+      则 STX alpha 从 late momentum 降级为 priced-in beta，建议仓位降至 0-1%
+验证窗口：2026-07-01 ~ 2027-01-31
+状态：待验证
+```
+
+### HYP-014 · STX-2026-05-12
+
+```
+依赖参数: capex_ebitda_warning, cycle_negative_dim_count
+预测：若 2026 年内任一 major hyperscaler (MSFT/AMZN/GOOGL/META) capex guidance 下调 >10%，
+      则 STX cycle 判定从"过渡早期"直接降为"见顶兑现期"，建议清仓
+验证窗口：2026-05-12 ~ 2026-12-31
+状态：待验证
+```
+
+### HYP-015 · STX-2026-05-12
+
+```
+依赖参数: drawdown_ath_pct, momentum_return_5x, momentum_return_10x
+预测：若 90 天内 STX 从 $784.90 跌破 trailing stop $667（-15%），
+      且同期无 HDD 特定利好（如 HAMR 量产提前 / 大额长协公告），
+      则确认 late momentum 判定正确，清仓 STX 并启动 L2' 及全存储层仓位审查
+验证窗口：2026-05-12 ~ 2026-08-10
+状态：待验证
+```
+
 ---
 
 ## 反馈回路规则
@@ -156,6 +218,184 @@ STALE 状态积累 10 个新样本后强制提示：
 ### 过期处理
 
 每次生成统计快照时，扫描全部条目，验证窗口已过期且状态="待验证"的自动改为"已过期（未复盘）"，不计入证伪率但计入覆盖率警告。
+
+---
+
+### HYP-016 · WDC-2026-05-12
+
+```
+依赖参数: normalized_pe_limit, catalyst_count
+预测：若 HDD 行业平均售价连续两季零增长或转负（从当前高位回落至 ≤0%），
+      则 WDC alpha 从 late momentum 降级为 priced-in beta，建议仓位降至 0-1%
+验证窗口：2026-07-01 ~ 2027-01-31
+状态：待验证
+```
+
+### HYP-017 · WDC-2026-05-12
+
+```
+依赖参数: capex_ebitda_warning, cycle_negative_dim_count
+预测：若 2026 年内任一 major hyperscaler (MSFT/AMZN/GOOGL/META) capex guidance 下调 >10%，
+      则 WDC cycle 判定从"过渡早期"直接降为"见顶兑现期"，建议清仓
+验证窗口：2026-05-12 ~ 2026-12-31
+状态：待验证
+```
+
+### HYP-018 · WDC-2026-05-12
+
+```
+依赖参数: drawdown_ath_pct, momentum_return_5x, momentum_return_10x
+预测：若 90 天内 WDC 从 $516 跌破 trailing stop $438（-15%），
+      且同期无 HDD 特定利好（如大额长协公告 / 资本回报计划超预期），
+      则确认 late momentum 判定正确，清仓 WDC 并启动 L2' 及全存储层仓位审查
+验证窗口：2026-05-12 ~ 2026-08-10
+状态：待验证
+```
+
+---
+
+### HYP-019 · CEG-2026-05-12
+
+```
+依赖参数: drawdown_ath_pct, normalized_pe_limit
+预测：若 CEG 进一步回撤至 $250-260（距 ATH -37-40%）且 Forward EV/EBITDA 降至 11x 以下，
+      则久期错位 thesis 加仓条件完全触发，底仓从 2-3% 加至 6-8%。
+      若回撤过程中基本面恶化（PPA 取消/Crane 重大延迟），则不加仓，维持底仓或减仓。
+验证窗口：2026-05-12 ~ 2026-11-12
+状态：待验证
+```
+
+### HYP-020 · CEG-2026-05-12
+
+```
+依赖参数: capex_ebitda_warning, cycle_negative_dim_count
+预测：若 2026 年内任一 major hyperscaler (MSFT/AMZN/GOOGL/META) capex guidance 下调 >10%，
+      则 L7-L9 长 cycle 标的（CEG/EQIX/DLR/PWR）的久期错位 thesis 进入兑现窗口——
+      能源基建跟跌但基本面未变时启动全局加仓。但若下调伴随 PPA 取消或重新谈判，
+      则 thesis 失效，CEG cycle 降为"过渡中后期"
+验证窗口：2026-05-12 ~ 2026-12-31
+状态：待验证
+```
+
+### HYP-021 · CEG-2026-05-12
+
+```
+依赖参数: consensus_threshold, momentum_return_5x
+预测：若 90 天内 CEG 从当前 $299.69 反弹至 $360+（+20%）而 EV/EBITDA 未相应改善
+      （即纯粹估值扩张而非 EBITDA 增长驱动），则确认"已重估但未到击球区"判定正确，
+      应在 $360+ 减仓至 1-2%。反弹是减仓机会而非追高信号。
+验证窗口：2026-05-12 ~ 2026-08-10
+状态：待验证
+```
+
+---
+
+### HYP-022 · AMZN-2026-05-12
+
+```
+依赖参数: consensus_threshold, catalyst_count
+预测：若 Trainium 芯片在 2026 H2 公开 benchmarks 中证明推理 TCO 优于同行 GPU 方案 >30%，
+      且 AWS 营业利润率在 Q2-Q3 2026 连续两季环比改善 >100bp，
+      则 AMZN alpha 判定从 priced-in beta 上调为 alpha退化中/真alpha，
+      可将核心持仓上限从 10% 放宽至 12%
+验证窗口：2026-07-01 ~ 2026-12-31
+状态：待验证
+```
+
+### HYP-023 · AMZN-2026-05-12
+
+```
+依赖参数: capex_ebitda_warning, cycle_negative_dim_count
+预测：若 2026 年内任一 major hyperscaler (MSFT/META/GOOGL) 公开下修 capex guidance >10%，
+      则 AMZN cycle 维度 5（产业行为）从混合转为负向，cycle 判定从"过渡早期"降为"过渡中后期"，
+      核心持仓停止 DCA 加仓，转为观察持有
+验证窗口：2026-05-12 ~ 2026-12-31
+状态：待验证
+```
+
+### HYP-024 · AMZN-2026-05-12
+
+```
+依赖参数: normalized_pe_limit, drawdown_ath_pct
+预测：若 90 天内 AMZN 从 $270 回撤 >15%（跌破 $230）而同期 AI 板块（SOXX）未出现 >10% 回撤，
+      则确认 AMZN 当前 priced-in beta 判定中的共识溢价正在消退，
+      $210-220 DCA 加仓区间仍有效，可执行 3-5% 加仓
+验证窗口：2026-05-12 ~ 2026-08-10
+状态：待验证
+```
+
+---
+
+### HYP-025 · TSM-2026-05-12
+
+```
+依赖参数: normalized_pe_limit, catalyst_count
+预测：若 N2 良率在 Q2-Q3 2026 达到 >80%（与 N3 同期相当或更好），
+      则 TSM 加速期延续至 2027，$340-360 区间为有效 DCA 加仓点。
+      若 N2 良率 <60% 且延迟 >6 个月，则加速期判定转过渡早期。
+验证窗口：2026-07-01 ~ 2026-10-31
+状态：待验证
+```
+
+### HYP-026 · TSM-2026-05-12
+
+```
+依赖参数: capex_ebitda_warning, cycle_negative_dim_count
+预测：若 2026 年内任一 major hyperscaler (MSFT/AMZN/GOOGL/META) 公开下修 capex guidance >10%，
+      则 TSM cycle 判定从"加速期（晚期）"降为"过渡早期"，停止 DCA 加仓，转为观察持有。
+      若下调伴随 AI 需求预期普遍下修，进一步降为"过渡中后期"
+验证窗口：2026-05-12 ~ 2026-12-31
+状态：待验证
+```
+
+### HYP-027 · TSM-2026-05-12
+
+```
+依赖参数: drawdown_ath_pct, ai_purity_floor
+预测：若台海发生军事冲突或封锁导致 TSM 供应中断，
+      则 TSM 核心持仓属性不成立——进入风险管管理模式，适用框架情况 4（极端事件/地缘冲突），
+      TSM 仓位降至 0-2%，以组合层面对冲替代单只持仓。
+      若台海局势持续稳定 + TSM 全球产能分散取得实质进展（亚利桑那 N3 量产达到经济规模），
+      则地缘风险溢价逐步压缩，估值折价收窄
+验证窗口：2026-05-12 ~ 2027-05-12
+状态：待验证
+```
+
+---
+
+### HYP-028 · AVGO-2026-05-12
+
+```
+依赖参数: catalyst_count, consensus_threshold
+预测：若 Q2 FY2026 财报（2026-06-03）AI 半导体营收低于 $10.5B（miss guidance $10.7B >2%），
+      则 AVGO alpha 判定从 late momentum 降级为 priced-in beta，
+      建议仓位降至 0-1%
+验证窗口：2026-06-03 ~ 2026-07-15
+状态：待验证
+```
+
+### HYP-029 · AVGO-2026-05-12
+
+```
+依赖参数: capex_ebitda_warning, cycle_negative_dim_count
+预测：若 2026 年内任一 major hyperscaler (MSFT/AMZN/GOOGL/META) 公开下修 capex guidance >10%，
+      则 AVGO cycle 判定从"过渡早期"降为"过渡中后期"，仓位降至 0-1%。
+      若下调伴随定制 ASIC 订单取消或延迟，则进一步降为"见顶兑现期"，建议清仓
+验证窗口：2026-05-12 ~ 2026-12-31
+状态：待验证
+```
+
+### HYP-030 · AVGO-2026-05-12
+
+```
+依赖参数: drawdown_ath_pct, momentum_return_5x
+预测：若 90 天内 AVGO 从 ATH $437.68 跌破 trailing stop $372（-15%），
+      且无 AVGO 个股特定利好（如新 hyperscaler XPU design win / 大额订单公告），
+      则确认 late momentum 判定正确，清仓 AVGO 并启动 L1/L4 所有标的仓位审查。
+      若跌破 stop 时同步出现 hyperscaler capex 下修 → 全局减仓信号
+验证窗口：2026-05-12 ~ 2026-08-10
+状态：待验证
+```
 
 ---
 

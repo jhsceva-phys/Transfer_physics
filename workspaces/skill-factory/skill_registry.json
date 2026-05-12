@@ -36,7 +36,7 @@
     {
       "name": "ai-cycle-stage-and-alpha",
       "path": ".claude/skills/ai-cycle-stage-and-alpha.md",
-      "version": "1.0.0",
+      "version": "1.2.0",
       "status": "active",
       "created_at": "2026-05-10",
       "description": "AI 周期标的当前周期阶段与alpha性质双维评估——输出量化操作节点与组合层策略"
