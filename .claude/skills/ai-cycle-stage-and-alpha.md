@@ -1,6 +1,7 @@
 ---
 name: ai-cycle-stage-and-alpha
-version: v1.2
+version: v1.3
+version_note: v1.2 → v1.3 (2026-05-12): 新增 L7-L9 深度回撤时指引到 ai-cycle-energy-infra Step 3.6
 description: AI 周期标的当前周期阶段与alpha性质双维评估——输出量化操作节点与组合层策略
 ---
 
@@ -411,6 +412,34 @@ AI 投资中，**亏钱的最大原因不是看错股票，是用错框架**—�
 
 ---
 
+### 实际持仓对照（如可用）
+
+在完成上述仓位决策后，若存在 LongBridge 同步的持仓数据，检查当前标的的实际持仓情况。
+
+**引用统一时效性规则**（与 `ai-cycle-portfolio-allocation` Step 3.5 共用，两处不各自描述阈值）：
+
+| age | 行为 |
+|-----|------|
+| age < 24h | 正常展示持仓对照，无警告 |
+| 24h ≤ age < 48h | 展示持仓对照 + ⚠️ "持仓数据已 {age_hours}h 未更新，建议先执行'更新持仓'" |
+| age ≥ 48h | 不追加持仓对照段（沉默降级——不可信的数据等于没有数据） |
+| 文件不存在 / us_positions 不含当前标的 / synced_at 缺失或不可解析 | 沉默降级，不追加此段 |
+
+**执行逻辑**：
+
+1. 检查 `memory/portfolio/current-holdings.json` 是否存在
+2. 若存在，读取 `synced_at` 和 `us_positions`
+3. 计算 age = now - synced_at
+4. 若 age < 48h 且 us_positions 中包含当前分析的 ticker：
+   - 提取持仓条目中的 `quantity`、`cost_price`、`last_price`、`portfolio_weight`、`unrealized_pnl_pct`
+   - 在输出中追加 "**实际持仓对照**" 段
+   - 若 24h ≤ age < 48h，附上时效警告
+5. 否则，沉默不追加
+
+**与组合层面不同**：本 skill 是单股分析，不输出完整偏差表，仅针对当前被分析的标的追加几行关键数据。组合层面的完整偏差表由 `ai-cycle-portfolio-allocation` Step 3.5 负责。
+
+---
+
 ## Step 5: 反向论证（每次必须包含）
 
 任何分析的最后一步是 stress test 自己的判断：
@@ -507,9 +536,31 @@ AI 投资中，**亏钱的最大原因不是看错股票，是用错框架**—�
 
 分析结论已输出给用户后，**静默完成**以下三项记录操作。记录是后台行为，不向用户宣告"正在归档"。
 
-### 操作 a：创建分析档案
+### 操作 a：更新分析档案（覆盖模式）
 
-在 `memory/analyses/{TICKER}-{DATE}.md` 创建完整分析档案。格式对齐 `memory/analyses/GOOGL-2026-05-10.md`（元数据头 + 数据快照 + 层级判定 + Cycle 判定 + Alpha 判定 + 组合约束 + 反向论证 + 风险点 + 可证伪预测 + 触发条件）。
+目标文件：`memory/analyses/{TICKER}.md`（一个标的一个文件，每次覆盖更新，git 追踪版本历史）
+
+**若文件已存在**：
+1. 读取现有文件，提取底部的 `## Revision History` 表格（`---` 分隔线之后的内容）
+2. 用本次完整分析内容覆盖文件主体（元数据头 + 数据快照 + ... + 触发条件）
+3. 在 Revision History 表格头部插入新行：`| {DATE} | {skill_version} | ${price} | {Cycle} | {Alpha} | {一句关键变化} |`
+4. 保持表格按日期倒序排列（最新在最上面）
+
+**若文件不存在**：
+1. 创建 `memory/analyses/{TICKER}.md`，写入完整分析
+2. 在末尾创建 Revision History 表，填入本次信息作为首行
+
+**Revision History 格式**（参考 `memory/analyses/TSM.md`）：
+
+```
+---
+## Revision History
+| Date | Skill | Price | Cycle | Alpha | Key Δ |
+|------|-------|-------|-------|-------|-------|
+| 2026-05-14 | v1.3 | $400.00 | 加速期 | alpha退化中 | 数据刷新；判定不变 |
+```
+
+**Key Δ 列**：用一句话概括本次分析相比上次的核心变化（如"判定不变"、"v1.2重判late momentum→结构性动量"、"+5股@$395完成加仓1"）。不要重复表格其他列已有的信息。
 
 ### 操作 b：追加登记表行
 
@@ -573,6 +624,12 @@ AI 投资中，**亏钱的最大原因不是看错股票，是用错框架**—�
 - **分批节点**：[具体价格触发器 + 比例]
 - **加仓节点**（如适用）：[具体条件 + 比例]
 - **是否核心持仓**：如是，操作框架不同（详见 Step 4 末节）
+- **实际持仓对照**（若可用，按 Step 4 末节时效性规则）：
+  - 实际持有：{quantity} 股，成本 ${cost_price}，现价 ${last_price}
+  - 未实现盈亏：{+/-}{unrealized_pnl}（{+/-}{unrealized_pnl_pct}%）
+  - 实际仓位：组合的 {portfolio_weight*100}%（框架建议：{建议仓位}%）
+  - 偏差：[超配 Xpp / 在范围内 / 缺配]
+  - 若 24h ≤ age < 48h：⚠️ "持仓数据已 {age_hours}h 未更新"
 
 ## 反向论证
 - **如果错了的情景 1**：[描述] | 概率 ~X%
@@ -620,6 +677,7 @@ AI 投资中，**亏钱的最大原因不是看错股票，是用错框架**—�
 - ✅ 结构性动量标的的卖出触发以 Forward PE 变化为优先，以盈利增速环比变化为辅助
 - ✅ 结构性动量标的的加仓遵守 DCA 上限规则（最多 2 次，≤ 原仓位 150%）
 - ✅ Forward PE 数据缺失或 TTM 失真时，明确标注并回退到 v1.1 原逻辑
+- ✅ 当 L7-L9 标的出现 >20% 回撤时，指引用户使用 ai-cycle-energy-infra 的 Step 3.6 回撤归因审计进行结构性变化/噪音/估值回归拆解
 
 ---
 
