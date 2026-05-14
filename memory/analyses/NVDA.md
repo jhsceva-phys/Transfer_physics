@@ -163,3 +163,9 @@ Close call：净期望值 +9.0% < 10% 阈值。框架推荐轻仓 + 严格 trail
 
 - 时间触发：90 天完整复盘 (2026-08-08)
 - 事件触发（高优先）：5/20 财报 / hyperscaler capex 公告 >10% 变动 / 价格触发 trailing stop -15%
+
+---
+## Revision History
+| Date | Skill | Price | Cycle | Alpha | Key Δ |
+|------|-------|-------|-------|-------|-------|
+| 2026-05-10 | v1.1 | $215.20 | 过渡早期 | late momentum | 基准分析 |

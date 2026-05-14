@@ -139,3 +139,9 @@ skill_version: v1.1
 
 - 时间触发：90 天完整复盘 (2026-08-09)
 - 事件触发（高优先）：Q2 财报（7 月）/ hyperscaler capex 公告 >10% 变动 / 价格触发 trailing stop -20%
+
+---
+## Revision History
+| Date | Skill | Price | Cycle | Alpha | Key Δ |
+|------|-------|-------|-------|-------|-------|
+| 2026-05-11 | v1.1 | $340.00 | 过渡早期 | priced-in beta | 基准分析 |

@@ -98,3 +98,9 @@ volatility_tier: 中波动
 2. AWS 增速 <20%
 3. 债务成本上升
 4. 内幕交易趋势（10b5-1 外追加出售）
+
+---
+## Revision History
+| Date | Skill | Price | Cycle | Alpha | Key Δ |
+|------|-------|-------|-------|-------|-------|
+| 2026-05-12 | v1.1 | $270.00 | 过渡早期 | priced-in beta | 基准分析 |
