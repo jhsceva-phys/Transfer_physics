@@ -1,0 +1,44 @@
+{
+  "phases": {
+    "Gd2Te5": {
+      "M_mol": 952.5,
+      "n_Gd": 2,
+      "Tc_est": 12,
+      "C_mol": 15.7562,
+      "C_mass": 0.01654,
+      "magnetic_order": "AFM/complex",
+      "theta_CW_range": [-15, 10],
+      "color": "tab:blue",
+      "confidence": "B",
+      "reference": "target phase, structure between GdTe2 and GdTe3"
+    },
+    "GdTe3": {
+      "M_mol": 540.0,
+      "n_Gd": 1,
+      "Tc_est": 11,
+      "C_mol": 7.8781,
+      "C_mass": 0.01459,
+      "magnetic_order": "AFM",
+      "theta_CW_range": [-15, 5],
+      "color": "tab:orange",
+      "confidence": "B",
+      "reference": "Ru et al., PRB 77, 035114 (2008)"
+    },
+    "GdTe2": {
+      "M_mol": 412.4,
+      "n_Gd": 1,
+      "Tc_est": 49,
+      "C_mol": 7.8781,
+      "C_mass": 0.01910,
+      "magnetic_order": "FM",
+      "theta_CW_range": [40, 60],
+      "color": "tab:green",
+      "confidence": "B",
+      "reference": "known FM phase"
+    }
+  },
+  "atomic_masses": {
+    "Gd": 157.25,
+    "Te": 127.60
+  }
+}

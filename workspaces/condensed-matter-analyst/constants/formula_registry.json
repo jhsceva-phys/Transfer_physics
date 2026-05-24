@@ -1,0 +1,119 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "created": "2026-05-24",
+    "credibility_scale": {
+      "A": "教科书级或多个独立实验严格验证",
+      "B": "单篇高引用实验论文（≥50引），被后续工作广泛接受",
+      "C": "预印本/会议报告，或引用数<50的早期文献，需谨慎使用",
+      "D": "用户提供的未发表数据或私人通讯"
+    }
+  },
+  "formulas": {
+    "curie_weiss_chi": {
+      "equation": "χ(T) = C / (T - θ_CW)",
+      "equation_latex": "\\chi(T) = \\frac{C}{T - \\theta_{CW}}",
+      "variables": {
+        "C": "Curie constant (emu·K/Oe)",
+        "θ_CW": "Weiss temperature (K), >0 FM, <0 AFM",
+        "T": "Temperature (K)"
+      },
+      "derived_quantities": {
+        "μ_eff": "μ_eff = √(3 k_B C_mol / (N_A μ_B²))  [μ_B/f.u.]",
+        "C_mol": "C_mol = C_fit / n_mol  [emu·K/(Oe·mol)]"
+      },
+      "applicable_range": "T >> T_N, paramagnetic regime (T > 3|θ_CW|)",
+      "reference": "P. Weiss, J. Phys. Radium 6, 661 (1907); Kittel, Introduction to Solid State Physics, Ch. 15",
+      "credibility": "A",
+      "limitations": "Fails near T_N; assumes single magnetic sublattice; for AFM need T > 2T_N"
+    },
+    "brillouin_function": {
+      "equation": "B_J(x) = [(2J+1)/(2J)]·coth[(2J+1)x/(2J)] - [1/(2J)]·coth[x/(2J)]",
+      "equation_latex": "B_J(x) = \\frac{2J+1}{2J}\\coth\\frac{2J+1}{2J}x - \\frac{1}{2J}\\coth\\frac{x}{2J}",
+      "variables": {
+        "x": "g J μ_B H / (k_B T)  [dimensionless]",
+        "J": "Total angular momentum quantum number",
+        "g": "Landé g-factor"
+      },
+      "applicable_range": "All T/H for paramagnetic; mean-field needed for T < T_C",
+      "reference": "L. Brillouin, J. Phys. Radium 8, 74 (1927); Van Vleck, Theory of Electric and Magnetic Susceptibilities (1932), Ch. III",
+      "credibility": "A",
+      "limitations": "Single-ion model; ignores exchange interactions; mean-field self-consistency not implemented in current code"
+    },
+    "fisher_relation": {
+      "equation": "C_m ∝ ∂(χT)/∂T, peak at T_N",
+      "equation_latex": "C_m \\propto \\frac{\\partial(\\chi T)}{\\partial T}",
+      "variables": {
+        "C_m": "Magnetic specific heat",
+        "χ": "DC magnetic susceptibility = M/H",
+        "T": "Temperature (K)"
+      },
+      "applicable_range": "Zero-field limit (H → 0); strictly valid only for H ≤ 1000 Oe",
+      "reference": "M.E. Fisher, Phil. Mag. 7, 1731 (1962); Fisher & Langer, Phys. Rev. Lett. 20, 1445 (1968)",
+      "credibility": "A",
+      "limitations": "Zero-field limit only; strong fields (≥1T) destroy critical fluctuations → crossover not transition; numerical derivative requires S-G smoothing"
+    },
+    "dMdT_Tc": {
+      "equation": "Tc from dM/dT = 0 ∧ d²M/dT² < 0 (local maximum of M(T))",
+      "variables": {
+        "M": "Magnetization (emu)",
+        "T": "Temperature (K)"
+      },
+      "applicable_range": "T_min to T_max around expected Tc; requires smoothed data (Savitzky-Golay)",
+      "reference": "Standard method; see e.g. Blundell, Magnetism in Condensed Matter (Oxford), Ch. 5",
+      "credibility": "A",
+      "limitations": "Requires clear peak; noise can create spurious peaks; use with peak prominence check"
+    },
+    "saturation_moment_inverse": {
+      "equation": "M_sat = gS·μ_B = 7.0 μ_B/Gd; n_Gd_real = M_exp(emu) / (gS·μ_B)",
+      "variables": {
+        "g": "Landé g-factor = 2.0 (Gd³⁺, S-state)",
+        "S": "Spin quantum number = 7/2 (Gd³⁺, 4f⁷)",
+        "μ_B": "Bohr magneton = 9.274×10⁻²¹ erg/G",
+        "M_exp": "Measured saturation moment (emu) at T→0, H→∞",
+        "n_Gd_real": "Real number of Gd ions in sample"
+      },
+      "derivation": "Gd³⁺ has half-filled 4f shell (L=0, S=7/2), so M_sat = gJ·J·μ_B = gS·S·μ_B = 2×(7/2)×μ_B = 7.0 μ_B. This is a rigid theoretical upper bound.",
+      "reference": "Hund rules for Gd³⁺ (L=0, S=7/2, g=2); Van Vleck, Theory of Electric and Magnetic Susceptibilities (1932); Kittel Ch. 15",
+      "credibility": "A",
+      "limitations": "Assumes pure Gd³⁺ crystal-field-free S-state; crystal field mixing negligible for L=0; requires T << T_N and H large enough to approach saturation"
+    },
+    "m_vs_1H2_extrapolation": {
+      "equation": "M(H) = M_sat - a/H² (high-field Dyson expansion)",
+      "equation_latex": "M(H) = M_{sat} - \\frac{a}{H^2}",
+      "variables": {
+        "M_sat": "Saturation magnetization (emu), extrapolated intercept at 1/H²→0",
+        "a": "Spin-wave stiffness parameter (emu·Oe²)",
+        "H": "Applied magnetic field (Oe)"
+      },
+      "applicable_range": "H >> H_crit (well above spin-flop/metamagnetic transition); typically H > 5T for Gd chalcogenides",
+      "reference": "F.J. Dyson, Phys. Rev. 102, 1230 (1956); Kittel Ch. 15; see also Opechowski, Physica 15, 423 (1949)",
+      "credibility": "B",
+      "limitations": "Leading-order correction only; higher-order terms (1/H⁴) may matter at intermediate fields; spin-wave gap affects low-T behavior"
+    },
+    "cw_background_subtraction": {
+      "equation": "χ(T) = C/(T - θ_CW) + χ_bg; M_corr = M - χ_bg × H",
+      "variables": {
+        "χ_bg": "Temperature-independent background susceptibility (emu/Oe), fitted simultaneously with C and θ_CW",
+        "M_corr": "Background-corrected magnetization (emu)"
+      },
+      "applicable_range": "Full T range; fit in T ≥ 100K region where CW model is reliable",
+      "reference": "Standard approach; avoids the A/T+B model which forces θ_CW=0 by construction",
+      "credibility": "A",
+      "limitations": "Assumes χ_bg is truly T-independent; may miss T-dependent background from sample holder or substrate"
+    },
+    "hampel_filter_cleaning": {
+      "equation": "Flag if |x_i - median(x_window)| > k × 1.4826 × MAD(x_window)",
+      "variables": {
+        "x_i": "Data point under test",
+        "x_window": "Sliding window of N neighbors (typically N=7)",
+        "k": "Threshold multiplier (typically 3.0 for outlier, 2.0 for investigate)",
+        "MAD": "Median Absolute Deviation = median(|x - median(x)|)"
+      },
+      "applicable_range": "All data; protects step-function signals (spin-flop, Barkhausen) unlike σ-based clipping",
+      "reference": "F.R. Hampel, Technometrics 16, 189 (1974); Rousseeuw & Croux, J. Am. Stat. Assoc. 88, 1273 (1993)",
+      "credibility": "A",
+      "limitations": "Window size choice affects sensitivity; too small → misses local trends, too large → dilutes anomalies"
+    }
+  }
+}

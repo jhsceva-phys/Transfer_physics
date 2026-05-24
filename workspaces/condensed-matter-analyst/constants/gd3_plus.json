@@ -1,0 +1,20 @@
+{
+  "ion": "Gd3+",
+  "electron_config": "4f7",
+  "L": 0,
+  "S": 3.5,
+  "J": 3.5,
+  "g": 2.0,
+  "mu_eff_theory_muB": 7.937,
+  "C_per_ion": {
+    "value": 7.8781,
+    "unit": "emu*K/(Oe*mol)"
+  },
+  "M_sat_muB": 7.000,
+  "chi_core": {
+    "value": -2e-4,
+    "unit": "emu/mol"
+  },
+  "description": "Half-filled 4f shell, L=0, pure spin moment (Hund rule)",
+  "source": "CODATA 2018 + Hund rules"
+}

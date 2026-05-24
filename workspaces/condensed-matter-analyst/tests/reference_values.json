@@ -1,0 +1,10 @@
+{
+  "_note": "从 VSM_GdTe_Analysis.ipynb 运行结果固化，用于回归测试",
+  "2026_03_16_GD2TE5_INPLANE_1000_03_MT_30K": {
+    "mu_eff_assumed_Gd2Te5": null,
+    "mu_eff_assumed_GdTe3": null,
+    "CW_theta_K": null,
+    "C_fit": null,
+    "_status": "待填充：运行原始 notebook 后人工录入"
+  }
+}

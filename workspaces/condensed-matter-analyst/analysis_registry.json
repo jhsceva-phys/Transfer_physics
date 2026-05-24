@@ -1,0 +1,92 @@
+{
+  "_schema_version": "1.0",
+  "_description": "\u51dd\u805a\u6001\u7269\u7406\u5b9e\u9a8c\u5206\u6790\u6ce8\u518c\u8868\uff0c\u6bcf\u6b21\u5206\u6790\u540e\u81ea\u52a8\u8ffd\u52a0\u6761\u76ee",
+  "analyses": [
+    {
+      "id": "Gd2Te5_20260524_v1",
+      "sample_id": "Gd2Te5",
+      "batch": "batch5",
+      "date": "2026-05-24",
+      "mass_mg": 0.3,
+      "mass_uncertainty_mg": 0.05,
+      "mass_real_mg": 0.02738384572263434,
+      "mass_real_method": "inverse_calibration_Msat",
+      "instrument": "PPMS-VSM DynaCool",
+      "data_files": [
+        "2026_03_16_GD2TE5_INPLANE_1000_03_MT.DAT",
+        "2026_03_16_GD2TE5_INPLANE_10000_03_MT_300K.DAT",
+        "2026_03_16_GDTE5_OUTPLANE_1000_MT_300K.DAT",
+        "2026_03_16_GDTE5_INPLANE_MH.DAT",
+        "2026_03_16_GDTE5_OUTPLANE_MH_V40.DAT"
+      ],
+      "results": {
+        "Tn_K": 11.9,
+        "Tn_source": "user_observation + 10000Oe_inplane_dMdT",
+        "MT": {
+          "inplane_1000": {
+            "Tc_K": 5.95122933387756,
+            "Tc_err_K": 0.38117573674230054,
+            "Tc_confidence": "low",
+            "theta_CW_K": -14.029517020832307,
+            "C_fit": 9.225945057197302e-07,
+            "mu_eff_Gd2Te5": 4.8399018490275685,
+            "R_squared": 0.643134287411812
+          },
+          "inplane_10000": {
+            "Tc_K": 11.9124321937561,
+            "Tc_err_K": 0.20449043982866222,
+            "Tc_confidence": "low",
+            "theta_CW_K": -20.845322665689352,
+            "C_fit": 1.0388090911552797e-06,
+            "mu_eff_Gd2Te5": 5.135692274143594,
+            "R_squared": 0.24578399245023816
+          },
+          "outplane_1000": {
+            "Tc_K": 30.0233201980591,
+            "Tc_err_K": 0.0,
+            "Tc_confidence": "low",
+            "theta_CW_K": 30.008108443808265,
+            "C_fit": 5.050048930127587e-07,
+            "mu_eff_Gd2Te5": 3.580790523411466,
+            "R_squared": 0.7644104975085457
+          }
+        },
+        "MH": {
+          "inplane": {
+            "M_max_emu": 0.0028100655883283,
+            "H_crit_Oe": 89999.6640625,
+            "chi_HF": 3.101815236900114e-08,
+            "rotation_detected": true
+          },
+          "outplane": {
+            "M_max_emu": 0.0016835358472878,
+            "H_crit_Oe": 83216.578125,
+            "chi_HF": 1.6597382429794843e-08,
+            "rotation_detected": true
+          }
+        },
+        "anisotropy_status": "blocked",
+        "anisotropy_reason": "coordinate_system_collapse",
+        "phase_candidates": [
+          "Gd2Te5",
+          "GdTe3"
+        ],
+        "phase_confidence": "low"
+      },
+      "qc_summary": {
+        "deletion_rate_pct": 0.1,
+        "C_positive": true,
+        "R2_acceptable": false,
+        "mu_eff_in_range": false
+      },
+      "notebook_path": "results/Gd2Te5/20260524/summary.ipynb",
+      "log_path": "results/Gd2Te5/20260524/logs/analysis_log.md",
+      "open_questions": [
+        "Phase composition (need XRD/EDX)",
+        "Holder diamagnetism contribution",
+        "Mass calibration accuracy",
+        "MH anisotropy (sample rotation)"
+      ]
+    }
+  ]
+}

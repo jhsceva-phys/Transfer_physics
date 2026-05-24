@@ -1,0 +1,8 @@
+# LongBridge — credentials and personal portfolio data
+workspaces/longbridge/.env
+memory/portfolio/current-holdings.json
+memory/portfolio/holdings-summary.md
+
+# Python
+__pycache__/
+*.pyc
